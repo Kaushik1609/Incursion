@@ -1,9 +1,11 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { FoodVerseProvider } from './context/FoodVerseContext';
+import { RealityGlitchProvider } from './context/RealityGlitchContext';
 import Toast from './components/Toast';
 import MemePopup from './components/MemePopup';
 import VideoPopup from './components/VideoPopup';
+import GlitchWarningBanner from './components/GlitchWarningBanner';
 
 // Customer Side
 import CustomerLayout from './components/customer/CustomerLayout';
@@ -28,10 +30,12 @@ export default function App() {
   return (
     <FoodVerseProvider>
       <BrowserRouter>
-        <Toast />
-        <MemePopup />
-        <VideoPopup />
-        <Routes>
+        <RealityGlitchProvider>
+          <Toast />
+          <MemePopup />
+          <VideoPopup />
+          <GlitchWarningBanner />
+          <Routes>
           {/* Customer Platform Routes */}
           <Route path="/" element={<CustomerLayout />}>
             <Route index element={<HomePage />} />
@@ -54,7 +58,8 @@ export default function App() {
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+          </Routes>
+        </RealityGlitchProvider>
       </BrowserRouter>
     </FoodVerseProvider>
   );

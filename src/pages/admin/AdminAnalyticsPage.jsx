@@ -1,6 +1,7 @@
 import React from 'react';
 import { TrendingUp, DollarSign, ShoppingBag, Award } from 'lucide-react';
 import { useFoodVerse } from '../../context/FoodVerseContext';
+import HtmlLeakCard from '../../components/admin/HtmlLeakCard';
 
 const WEEKLY_DATA = [
   { day: 'Mon', revenue: 420 },
@@ -113,8 +114,11 @@ export default function AdminAnalyticsPage() {
           </div>
         </div>
 
-        {/* Status Breakdown */}
-        <div className="admin-card">
+        {/* Status Breakdown (20-30% HTML leak on click) */}
+        <HtmlLeakCard
+          className="admin-card"
+          htmlSnippet={`<section class="status-breakdown-list">\n  <h3>Orders by Status</h3>\n  <!-- ${restOrders.length} records serialized -->\n</section>`}
+        >
           <div className="admin-card__header">
             <h3>Orders by Status</h3>
           </div>
@@ -134,7 +138,7 @@ export default function AdminAnalyticsPage() {
               );
             })}
           </div>
-        </div>
+        </HtmlLeakCard>
       </div>
 
       {/* Top Selling Dishes */}

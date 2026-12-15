@@ -12,10 +12,12 @@ import {
   Tag,
 } from 'lucide-react';
 import { useFoodVerse } from '../../context/FoodVerseContext';
+import { useRealityGlitch } from '../../context/RealityGlitchContext';
 import { CATEGORIES } from '../../data/mockData';
 
 export default function HomePage() {
   const { restaurants, menuItems, addToCart } = useFoodVerse();
+  const { recordInteraction, triggerGlitch, getGlitchClass } = useRealityGlitch();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [heroSearch, setHeroSearch] = useState('');
   const navigate = useNavigate();
@@ -48,8 +50,17 @@ export default function HomePage() {
           {popularDishes.map((item) => {
             const restaurant = restaurants.find((r) => r.id === item.restaurantId);
             return (
-              <div key={item.id} className="dish-card">
-                <Link to={`/restaurant/${item.restaurantId}`} className="dish-card__img-wrap">
+              <div key={item.id} className={`dish-card ${getGlitchClass(`dish-${item.id}`)}`}>
+                <Link
+                  to={`/restaurant/${item.restaurantId}`}
+                  className="dish-card__img-wrap"
+                  onClick={() =>
+                    recordInteraction({
+                      key: `dish-${item.id}`,
+                      relatedKeys: [`dish-${item.id}`, `rest-${item.restaurantId}`],
+                    })
+                  }
+                >
                   {item.image ? (
                     <img src={item.image} alt={item.name} />
                   ) : (
@@ -64,9 +75,16 @@ export default function HomePage() {
                   <div className="dish-card__footer">
                     <strong className="dish-price">${item.price.toFixed(2)}</strong>
                     <button
-                      className="btn btn-primary btn-sm"
+                      className={`btn btn-primary btn-sm ${getGlitchClass(`btn-dish-${item.id}`)}`}
                       disabled={!restaurant?.isOpen}
-                      onClick={() => addToCart(item, restaurant)}
+                      onClick={() => {
+                        addToCart(item, restaurant);
+                        recordInteraction({
+                          key: `dish-${item.id}`,
+                          relatedKeys: [`dish-${item.id}`, `rest-${item.restaurantId}`],
+                        });
+                        triggerGlitch(`btn-dish-${item.id}`);
+                      }}
                     >
                       <Plus size={15} /> {restaurant?.isOpen ? 'Add' : 'Closed'}
                     </button>
@@ -117,12 +135,15 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="category-pills">
+        <div className={`category-pills ${getGlitchClass('home-categories')}`}>
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
               className={`category-pill ${selectedCategory === cat ? 'is-active' : ''}`}
-              onClick={() => setSelectedCategory(cat)}
+              onClick={() => {
+                setSelectedCategory(cat);
+                recordInteraction({ key: 'home-categories' });
+              }}
             >
               {cat}
             </button>
@@ -131,7 +152,17 @@ export default function HomePage() {
 
         <div className="restaurant-grid">
           {filteredRestaurants.map((rest) => (
-            <Link to={`/restaurant/${rest.id}`} key={rest.id} className="rest-card">
+            <Link
+              to={`/restaurant/${rest.id}`}
+              key={rest.id}
+              className={`rest-card ${getGlitchClass(`rest-${rest.id}`)}`}
+              onClick={() =>
+                recordInteraction({
+                  key: `rest-${rest.id}`,
+                  relatedKeys: [`rest-${rest.id}`, 'home-categories'],
+                })
+              }
+            >
               <div className="rest-card__media">
                 <img src={rest.image} alt={rest.name} />
                 <span className={`status-pill ${rest.isOpen ? 'is-open' : 'is-closed'}`}>

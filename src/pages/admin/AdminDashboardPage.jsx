@@ -11,6 +11,8 @@ import {
   Users,
 } from 'lucide-react';
 import { useFoodVerse } from '../../context/FoodVerseContext';
+import { useRealityGlitch } from '../../context/RealityGlitchContext';
+import HtmlLeakCard from '../../components/admin/HtmlLeakCard';
 
 export default function AdminDashboardPage() {
   const {
@@ -22,6 +24,7 @@ export default function AdminDashboardPage() {
     menuItems,
     updateOrderStatus,
   } = useFoodVerse();
+  const { recordInteraction, triggerGlitch, getGlitchClass } = useRealityGlitch();
 
   const restaurant = restaurants.find((r) => r.id === selectedAdminRestaurantId) || restaurants[0];
   const restOrders = orders.filter((o) => o.restaurantId === restaurant.id);
@@ -39,11 +42,20 @@ export default function AdminDashboardPage() {
     <div className="admin-page jumbled-admin">
       {/* SHUFFLED #1: Low Stock & Recent Orders first */}
       <div className="admin-dash-grid">
-        {/* Low Stock Alerts Panel swapped to left */}
-        <div className="admin-card">
+        {/* Low Stock Alerts Panel swapped to left (with click-to-leak HTML) */}
+        <HtmlLeakCard
+          className={`admin-card ${getGlitchClass('admin-low-stock')}`}
+          htmlSnippet={`<div class="admin-card">\n  <h3>Low Stock Alerts</h3>\n  <div class="low-stock-list">\n    <!-- ${lowStockItems.length} item(s) below threshold -->\n  </div>\n</div>`}
+        >
           <div className="admin-card__header">
             <h3>Low Stock Alerts</h3>
-            <Link to="/admin/inventory" className="admin-link">Restock</Link>
+            <Link
+              to="/admin/inventory"
+              className="admin-link"
+              onClick={() => recordInteraction({ key: 'admin-low-stock', relatedKeys: ['admin-low-stock', 'admin-kpi-stock'] })}
+            >
+              Restock
+            </Link>
           </div>
 
           {lowStockItems.length === 0 ? (
@@ -66,13 +78,19 @@ export default function AdminDashboardPage() {
               ))}
             </div>
           )}
-        </div>
+        </HtmlLeakCard>
 
         {/* Recent Orders Panel */}
-        <div className="admin-card">
+        <div className={`admin-card ${getGlitchClass('admin-recent-orders')}`}>
           <div className="admin-card__header">
             <h3>Recent Orders</h3>
-            <Link to="/admin/orders" className="admin-link">View All</Link>
+            <Link
+              to="/admin/orders"
+              className="admin-link"
+              onClick={() => recordInteraction({ key: 'admin-recent-orders', relatedKeys: ['admin-recent-orders', 'admin-kpi-active', 'admin-kpi-revenue'] })}
+            >
+              View All
+            </Link>
           </div>
 
           {restOrders.length === 0 ? (
@@ -107,14 +125,20 @@ export default function AdminDashboardPage() {
                           <div className="admin-action-btns">
                             <button
                               className="btn-xs-accept"
-                              onClick={() => updateOrderStatus(ord.id, 'Accepted')}
+                              onClick={() => {
+                                updateOrderStatus(ord.id, 'Accepted');
+                                triggerGlitch(['admin-kpi-active', 'admin-kpi-revenue']);
+                              }}
                               title="Accept Order"
                             >
                               <Check size={14} /> Accept
                             </button>
                             <button
                               className="btn-xs-reject"
-                              onClick={() => updateOrderStatus(ord.id, 'Rejected')}
+                              onClick={() => {
+                                updateOrderStatus(ord.id, 'Rejected');
+                                triggerGlitch('admin-recent-orders');
+                              }}
                               title="Reject Order"
                             >
                               <X size={14} />
@@ -167,7 +191,10 @@ export default function AdminDashboardPage() {
 
       {/* SHUFFLED #3: KPI Cards at the bottom */}
       <div className="admin-kpi-grid">
-        <div className="admin-kpi-card">
+        <HtmlLeakCard
+          className={`admin-kpi-card ${getGlitchClass('admin-kpi-staff')}`}
+          htmlSnippet={`<div class="admin-kpi-card">\n  <span>Staff On Duty</span>\n  <strong>${onDutyStaff} / ${restStaff.length}</strong>\n</div>`}
+        >
           <div className="admin-kpi-icon is-teal">
             <Users size={22} />
           </div>
@@ -176,9 +203,9 @@ export default function AdminDashboardPage() {
             <strong>{onDutyStaff} / {restStaff.length}</strong>
             <small>{restMenu.filter((m) => m.available).length} active menu dishes</small>
           </div>
-        </div>
+        </HtmlLeakCard>
 
-        <div className="admin-kpi-card">
+        <div className={`admin-kpi-card ${getGlitchClass('admin-kpi-stock')}`}>
           <div className="admin-kpi-icon is-amber">
             <AlertTriangle size={22} />
           </div>
@@ -189,7 +216,7 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="admin-kpi-card">
+        <div className={`admin-kpi-card ${getGlitchClass('admin-kpi-active')}`}>
           <div className="admin-kpi-icon is-indigo">
             <ShoppingBag size={22} />
           </div>
@@ -200,7 +227,7 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="admin-kpi-card">
+        <div className={`admin-kpi-card ${getGlitchClass('admin-kpi-revenue')}`}>
           <div className="admin-kpi-icon is-blue">
             <DollarSign size={22} />
           </div>

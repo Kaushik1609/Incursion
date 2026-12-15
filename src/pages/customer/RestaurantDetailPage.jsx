@@ -12,6 +12,7 @@ import {
   ShoppingBag,
 } from 'lucide-react';
 import { useFoodVerse } from '../../context/FoodVerseContext';
+import { useRealityGlitch } from '../../context/RealityGlitchContext';
 
 export default function RestaurantDetailPage() {
   const { id } = useParams();
@@ -23,6 +24,7 @@ export default function RestaurantDetailPage() {
     updateCartQuantity,
     setIsCartOpen,
   } = useFoodVerse();
+  const { recordInteraction, triggerGlitch, getGlitchClass } = useRealityGlitch();
 
   const restaurant = restaurants.find((r) => r.id === id);
   const [selectedTab, setSelectedTab] = useState('All');
@@ -68,7 +70,7 @@ export default function RestaurantDetailPage() {
       </Link>
 
       {/* Restaurant Hero Banner */}
-      <div className="rest-hero">
+      <div className={`rest-hero ${getGlitchClass(`rest-banner-${id}`)}`}>
         <img src={restaurant.image} alt={restaurant.name} className="rest-hero__bg" />
         <div className="rest-hero__overlay">
           <div className="rest-hero__badges">
@@ -107,13 +109,20 @@ export default function RestaurantDetailPage() {
       )}
 
       {/* Menu Category Tabs */}
-      <div className="menu-tabs-bar">
+      <div className={`menu-tabs-bar ${getGlitchClass(`menu-tabs-${id}`)}`}>
         <div className="category-pills">
           {menuCategories.map((cat) => (
             <button
               key={cat}
               className={`category-pill ${selectedTab === cat ? 'is-active' : ''}`}
-              onClick={() => setSelectedTab(cat)}
+              onClick={() => {
+                setSelectedTab(cat);
+                recordInteraction({
+                  key: `menu-section-${id}`,
+                  relatedKeys: [`menu-section-${id}`, `rest-banner-${id}`],
+                });
+                triggerGlitch(`rest-banner-${id}`);
+              }}
             >
               {cat}
             </button>
@@ -128,13 +137,13 @@ export default function RestaurantDetailPage() {
       </div>
 
       {/* Menu Grid */}
-      <div className="menu-list-grid">
+      <div className={`menu-list-grid ${getGlitchClass(`menu-section-${id}`)}`}>
         {visibleMenu.map((item) => {
           const inCart = cart.find((c) => c.menuItemId === item.id);
           const isOrderable = item.available && restaurant.isOpen;
 
           return (
-            <div key={item.id} className={`menu-item-card ${!item.available ? 'is-unavailable' : ''}`}>
+            <div key={item.id} className={`menu-item-card ${!item.available ? 'is-unavailable' : ''} ${getGlitchClass(`menu-item-${item.id}`)}`}>
               <div className="menu-item-card__info">
                 <div className="menu-item-card__tags">
                   <span className={`veg-dot ${item.isVeg ? 'is-veg' : 'is-nonveg'}`} />
@@ -166,9 +175,16 @@ export default function RestaurantDetailPage() {
                     </div>
                   ) : (
                     <button
-                      className="btn btn-primary btn-sm"
+                      className={`btn btn-primary btn-sm ${getGlitchClass(`btn-menu-${item.id}`)}`}
                       disabled={!isOrderable}
-                      onClick={() => addToCart(item, restaurant)}
+                      onClick={() => {
+                        addToCart(item, restaurant);
+                        recordInteraction({
+                          key: `dish-${item.id}`,
+                          relatedKeys: [`dish-${item.id}`, `rest-${restaurant.id}`, `menu-item-${item.id}`],
+                        });
+                        triggerGlitch(`btn-menu-${item.id}`);
+                      }}
                     >
                       <Plus size={15} /> {item.available ? 'Add to Cart' : 'Unavailable'}
                     </button>

@@ -2,10 +2,12 @@ import React, { useState, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search, Star, Clock, SlidersHorizontal, MapPin } from 'lucide-react';
 import { useFoodVerse } from '../../context/FoodVerseContext';
+import { useRealityGlitch } from '../../context/RealityGlitchContext';
 import { CATEGORIES } from '../../data/mockData';
 
 export default function RestaurantsPage() {
   const { restaurants, menuItems } = useFoodVerse();
+  const { recordInteraction, triggerGlitch, getGlitchClass } = useRealityGlitch();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialQuery = searchParams.get('q') || '';
 
@@ -52,12 +54,15 @@ export default function RestaurantsPage() {
   return (
     <div className="container page-container jumbled-restaurants-page">
       {/* SHUFFLED: Category Pills at very top */}
-      <div className="category-pills">
+      <div className={`category-pills ${getGlitchClass('rest-categories')}`}>
         {CATEGORIES.map((cat) => (
           <button
             key={cat}
             className={`category-pill ${category === cat ? 'is-active' : ''}`}
-            onClick={() => setCategory(cat)}
+            onClick={() => {
+              setCategory(cat);
+              recordInteraction({ key: 'rest-categories' });
+            }}
           >
             {cat}
           </button>
@@ -76,6 +81,7 @@ export default function RestaurantsPage() {
               setCategory('All');
               setMinRating(0);
               setOpenOnly(false);
+              triggerGlitch(['rest-categories', 'rest-filter-toolbar']);
             }}
           >
             Reset Filters
@@ -84,7 +90,17 @@ export default function RestaurantsPage() {
       ) : (
         <div className="restaurant-grid jumbled-rest-grid">
           {filtered.map((rest) => (
-            <Link to={`/restaurant/${rest.id}`} key={rest.id} className="rest-card">
+            <Link
+              to={`/restaurant/${rest.id}`}
+              key={rest.id}
+              className={`rest-card ${getGlitchClass(`rest-${rest.id}`)}`}
+              onClick={() =>
+                recordInteraction({
+                  key: `rest-${rest.id}`,
+                  relatedKeys: [`rest-${rest.id}`, 'rest-categories'],
+                })
+              }
+            >
               <div className="rest-card__media">
                 <img src={rest.image} alt={rest.name} />
                 <span className={`status-pill ${rest.isOpen ? 'is-open' : 'is-closed'}`}>
@@ -123,7 +139,7 @@ export default function RestaurantsPage() {
         </div>
       </div>
 
-      <div className="filter-toolbar">
+      <div className={`filter-toolbar ${getGlitchClass('rest-filter-toolbar')}`}>
         <div className="filter-search">
           <Search size={18} />
           <input

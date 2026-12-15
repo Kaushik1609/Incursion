@@ -5,6 +5,7 @@ import './styles/global.css';
 import './styles/customer.css';
 import './styles/admin.css';
 import './styles/jumbled.css';
+import './styles/glitch.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

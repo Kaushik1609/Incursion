@@ -11,6 +11,7 @@ import {
   MapPin,
 } from 'lucide-react';
 import { useFoodVerse } from '../../context/FoodVerseContext';
+import { useRealityGlitch } from '../../context/RealityGlitchContext';
 
 const ORDER_STEPS = [
   { key: 'Pending', label: 'Order Placed', icon: Clock },
@@ -27,6 +28,7 @@ function getStepIndex(status) {
 
 export default function OrdersPage() {
   const { orders, reorderItems, customerProfile, setVideoPopupOpen } = useFoodVerse();
+  const { triggerGlitch, getGlitchClass } = useRealityGlitch();
   const [searchParams] = useSearchParams();
   const highlightId = searchParams.get('highlight');
 
@@ -75,7 +77,7 @@ export default function OrdersPage() {
         ) : (
           <div className="orders-history-grid">
             {pastOrders.map((order) => (
-              <div key={order.id} className="order-history-card">
+              <div key={order.id} className={`order-history-card ${getGlitchClass(`order-card-${order.id}`)}`}>
                 <div className="order-history-card__top">
                   <div>
                     <span className="order-id-tag">{order.id}</span>
@@ -107,7 +109,11 @@ export default function OrdersPage() {
                   <strong>Total: ${order.total.toFixed(2)}</strong>
                   <button
                     className="btn btn-outline btn-sm"
-                    onClick={() => reorderItems(order)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      reorderItems(order);
+                      triggerGlitch(`order-card-${order.id}`);
+                    }}
                   >
                     <RotateCcw size={14} /> Reorder
                   </button>

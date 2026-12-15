@@ -1,0 +1,155 @@
+/* =========================================================
+   REALITY GLITCH: TEMPORARY DISAPPEARANCE & RECOVERY FX
+   ========================================================= */
+
+.glitch-target {
+  transition: opacity 0.12s ease;
+}
+
+/* Reserve original layout space while element is vanished */
+.is-glitch-hidden {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Flicker + RGB distortion + scanline on reappearance */
+.is-glitch-recovering {
+  animation: realityFlickerRecover 0.65s steps(2, end);
+  position: relative;
+}
+
+.is-glitch-recovering::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 229, 255, 0.12) 0px,
+    rgba(0, 229, 255, 0.12) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+  mix-blend-mode: screen;
+  z-index: 99;
+}
+
+/* Occasional brief distortion after element returns */
+.is-glitch-distorted {
+  animation: realityTailDistort 0.55s ease-out;
+}
+
+@keyframes realityFlickerRecover {
+  0% {
+    opacity: 0;
+    filter: hue-rotate(90deg) contrast(1.8);
+    transform: translateX(-6px) skewX(6deg);
+  }
+  20% {
+    opacity: 0.85;
+    filter: drop-shadow(4px 0 #ff0055) drop-shadow(-4px 0 #00e5ff);
+    transform: translateX(5px) skewX(-5deg);
+  }
+  40% {
+    opacity: 0.15;
+    filter: invert(0.3);
+    transform: translateX(-3px);
+  }
+  65% {
+    opacity: 0.95;
+    filter: drop-shadow(-3px 0 #ff0055) drop-shadow(3px 0 #00e5ff);
+    transform: translateX(2px) skewX(3deg);
+  }
+  85% {
+    opacity: 0.5;
+    filter: contrast(1.4);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@keyframes realityTailDistort {
+  0% {
+    filter: drop-shadow(3px 0 #ff0055) drop-shadow(-3px 0 #00e5ff);
+    transform: skewX(-4deg);
+  }
+  50% {
+    filter: hue-rotate(-30deg);
+    transform: skewX(2deg);
+  }
+  100% {
+    filter: none;
+    transform: none;
+  }
+}
+
+/* Brief Warning Banner */
+.glitch-warning-banner {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(10, 10, 18, 0.94);
+  color: #ff2a6d;
+  border: 2px solid #05d9e8;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  box-shadow: 3px 0 #ff2a6d, -3px 0 #05d9e8, 0 8px 24px rgba(0, 0, 0, 0.45);
+  animation: warningBlink 0.35s steps(2, end) 2;
+  pointer-events: none;
+}
+
+@keyframes warningBlink {
+  0% { opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { opacity: 0.95; }
+}
+
+
+/* =========================================================
+   ADMIN PANEL: RAW HTML LEAK BLOCK (~20-30% OF ADMIN UI)
+   ========================================================= */
+.html-leak-host {
+  cursor: pointer;
+}
+
+.html-leak-box {
+  background: #090d16;
+  color: #38bdf8;
+  border: 2px dashed #f43f5e;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  overflow-x: auto;
+  box-shadow: inset 0 0 18px rgba(244, 63, 94, 0.22);
+  animation: realityFlickerRecover 0.4s steps(2, end);
+}
+
+.html-leak-tag {
+  display: block;
+  color: #f43f5e;
+  font-weight: 800;
+  font-size: 0.7rem;
+  margin-bottom: 6px;
+  letter-spacing: 0.08em;
+}
+
+.html-leak-box pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #a7f3d0;
+}
