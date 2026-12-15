@@ -135,7 +135,7 @@ export default function AdminSettingsPage() {
           <button type="submit" className="btn-admin-primary">
             <Save size={16} /> Save Settings
           </button>
-          <span style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 600 }}>
+          <span className="hint-camo">
             Hint: Delivery = CraveCart | Management = ChefDesk
           </span>
         </div>

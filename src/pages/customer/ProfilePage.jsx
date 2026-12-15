@@ -106,7 +106,7 @@ export default function ProfilePage() {
                 </span>
               ))}
             </div>
-            <p style={{ fontSize: '0.8rem', color: '#4b5563', marginTop: 12, fontWeight: 600 }}>
+            <p className="hint-camo" style={{ marginTop: 12 }}>
               Hint: Customer side = CraveCart | Admin side = ChefDesk
             </p>
           </div>
