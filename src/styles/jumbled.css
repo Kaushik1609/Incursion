@@ -1,0 +1,386 @@
+/* Intentionally jumbled, shuffled, and messy UI overrides */
+body {
+  font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, monospace !important;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff0f5,
+    #fff0f5 18px,
+    #f0fff4 18px,
+    #f0fff4 36px
+  ) !important;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Courier New', Georgia, serif !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Jumble Customer Header */
+.cust-header__inner {
+  flex-direction: row-reverse;
+  background: #fde047;
+  border: 4px dashed #ec4899;
+  border-radius: 0 0 28px 6px;
+}
+
+.cust-nav {
+  flex-direction: row-reverse;
+}
+
+.cust-nav a:nth-child(odd) {
+  transform: rotate(-3deg);
+  background: #a7f3d0;
+}
+
+.cust-nav a:nth-child(even) {
+  transform: rotate(2.5deg);
+  background: #fbcfe8;
+}
+
+/* Shuffle & Tilt Home Cards */
+.restaurant-grid,
+.dishes-grid,
+.menu-list-grid,
+.admin-kpi-grid,
+.admin-orders-grid,
+.admin-staff-grid {
+  gap: 28px;
+}
+
+.rest-card:nth-child(odd),
+.dish-card:nth-child(even),
+.admin-kpi-card:nth-child(odd),
+.admin-order-card:nth-child(even) {
+  transform: rotate(-1.8deg) skewX(-1deg);
+  border: 3px dotted #7c3aed !important;
+  border-radius: 32px 4px 28px 8px !important;
+  background: #fef08a !important;
+  box-shadow: 8px 8px 0px #ec4899 !important;
+}
+
+.rest-card:nth-child(even),
+.dish-card:nth-child(odd),
+.admin-kpi-card:nth-child(even),
+.admin-order-card:nth-child(odd) {
+  transform: rotate(1.7deg) translateY(6px);
+  border: 3px dashed #06b6d4 !important;
+  border-radius: 6px 34px 8px 26px !important;
+  background: #e0f2fe !important;
+  box-shadow: -7px 9px 0px #f97316 !important;
+}
+
+/* Jumble Hero & Promos */
+.hero-section {
+  background: linear-gradient(120deg, #a855f7, #ec4899, #eab308) !important;
+  color: #fff !important;
+  transform: rotate(-0.8deg);
+  margin: 24px 12px;
+  border-radius: 40px 10px 45px 15px;
+  border: 5px solid #22c55e;
+}
+
+.hero-content h1,
+.hero-content p {
+  color: #fef08a !important;
+  text-shadow: 2px 2px 0 #0f172a;
+}
+
+.promo-card--orange {
+  background: #22c55e !important;
+  color: #0f172a !important;
+  transform: rotate(2deg);
+  border: 4px ridge #ef4444;
+}
+
+.promo-card--cream {
+  background: #f43f5e !important;
+  color: #fff !important;
+  transform: rotate(-2.2deg);
+  border: 4px groove #facc15;
+}
+
+/* Jumble Buttons */
+.btn-primary,
+.btn-admin-primary {
+  background: linear-gradient(90deg, #9333ea, #ef4444) !important;
+  color: #fef08a !important;
+  border: 2px dashed #fff !important;
+  border-radius: 20px 3px 20px 3px !important;
+  transform: rotate(-1.5deg);
+}
+
+.btn-outline,
+.btn-admin-outline {
+  background: #bef264 !important;
+  color: #1e1b4b !important;
+  border: 2px solid #dc2626 !important;
+  transform: rotate(1.5deg);
+}
+
+/* Jumble Admin Layout */
+.admin-theme {
+  flex-direction: row-reverse;
+}
+
+.admin-sidebar {
+  background: linear-gradient(180deg, #4c1d95, #be185d) !important;
+  border-left: 5px dashed #facc15;
+}
+
+.admin-nav a:nth-child(odd) {
+  transform: rotate(1.5deg);
+}
+
+.admin-nav a:nth-child(even) {
+  transform: rotate(-1.5deg);
+}
+
+.admin-topbar {
+  background: #dcfce7 !important;
+  border-bottom: 4px wavy #f97316 !important;
+  flex-direction: row-reverse;
+}
+
+.admin-card {
+  border: 3px dashed #db2777 !important;
+  border-radius: 24px 6px 24px 6px !important;
+  background: #fffbeb !important;
+}
+
+.category-pills {
+  flex-direction: row-reverse;
+  justify-content: center;
+}
+
+.category-pill:nth-child(odd) {
+  transform: rotate(-4deg);
+  background: #fde68a;
+}
+
+.category-pill:nth-child(even) {
+  transform: rotate(4deg);
+  background: #c7d2fe;
+}
+
+
+/* Missing Product Photo Placeholder */
+.no-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(
+    -45deg,
+    #fef08a,
+    #fef08a 10px,
+    #f9a8d4 10px,
+    #f9a8d4 20px
+  );
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  border: 2px dashed #dc2626;
+  text-align: center;
+}
+
+.admin-no-photo {
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+  border-radius: 8px;
+  font-size: 0.7rem;
+}
+
+/* Clickable photo hint */
+img {
+  cursor: pointer;
+}
+
+/* Meme Popup Modal */
+.meme-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(4px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.meme-popup-modal {
+  position: relative;
+  background: #fde047;
+  border: 5px dashed #ec4899;
+  border-radius: 24px 6px 24px 6px;
+  padding: 18px;
+  max-width: 440px;
+  width: 100%;
+  box-shadow: 12px 12px 0 #7c3aed;
+  transform: rotate(-1deg);
+  animation: memePop 0.22s ease-out;
+}
+
+@keyframes memePop {
+  from {
+    opacity: 0;
+    transform: scale(0.75) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(-1deg);
+  }
+}
+
+.meme-popup-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #fff;
+  border: 3px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.meme-frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 3px solid #0f172a;
+  background: #000;
+}
+
+.meme-frame img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  cursor: default;
+}
+
+.meme-caption {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  text-align: center;
+  font-family: Impact, 'Arial Black', sans-serif !important;
+  font-size: 1.3rem;
+  line-height: 1.15;
+  color: #fff;
+  text-transform: uppercase;
+  text-shadow:
+    -2px -2px 0 #000,
+     2px -2px 0 #000,
+    -2px  2px 0 #000,
+     2px  2px 0 #000,
+     0px  3px 4px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+.meme-caption--top {
+  top: 10px;
+}
+
+.meme-caption--bottom {
+  bottom: 10px;
+}
+
+.meme-popup-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+
+/* Jumble Orders, Checkout, & Profile Pages */
+.order-track-card:nth-child(odd),
+.order-history-card:nth-child(even),
+.checkout-card:nth-child(odd),
+.profile-card:nth-child(even) {
+  transform: rotate(-1.5deg) skewX(-1deg);
+  border: 4px dashed #ec4899 !important;
+  border-radius: 34px 6px 28px 8px !important;
+  background: #fef9c3 !important;
+  box-shadow: 9px 9px 0 #8b5cf6 !important;
+}
+
+.order-track-card:nth-child(even),
+.order-history-card:nth-child(odd),
+.checkout-card:nth-child(even),
+.profile-card:nth-child(odd) {
+  transform: rotate(1.6deg) skewX(1deg);
+  border: 4px dotted #06b6d4 !important;
+  border-radius: 8px 34px 6px 28px !important;
+  background: #e0f2fe !important;
+  box-shadow: -8px 8px 0 #f97316 !important;
+}
+
+.order-track-card__top {
+  flex-direction: row-reverse;
+}
+
+.order-stepper {
+  background: repeating-linear-gradient(
+    90deg,
+    #fbcfe8,
+    #fbcfe8 14px,
+    #bbf7d0 14px,
+    #bbf7d0 28px
+  ) !important;
+  border: 3px wavy #ef4444;
+  transform: rotate(0.8deg);
+}
+
+.order-step:nth-child(odd) {
+  transform: translateY(-6px) rotate(-5deg);
+}
+
+.order-step:nth-child(even) {
+  transform: translateY(6px) rotate(5deg);
+}
+
+.order-item-chip:nth-child(odd) {
+  background: #bef264 !important;
+  transform: rotate(-3deg);
+  border: 1.5px solid #0f172a;
+}
+
+.order-item-chip:nth-child(even) {
+  background: #fda4af !important;
+  transform: rotate(3deg);
+  border: 1.5px dashed #7c3aed;
+}
+
+
+/* Extra Messy Restaurant Grid & Filter Toolbar */
+.jumbled-rest-grid .rest-card:nth-child(2n) {
+  flex-direction: column-reverse;
+  transform: rotate(3.4deg) translateY(18px);
+}
+
+.jumbled-rest-grid .rest-card:nth-child(3n) {
+  transform: rotate(-3.6deg) translateY(-10px);
+}
+
+.jumbled-rest-grid .rest-card:nth-child(1) {
+  transform: rotate(-2.5deg) scale(0.97);
+}
+
+.filter-toolbar {
+  flex-direction: row-reverse;
+  background: #fde68a !important;
+  border: 4px dashed #9333ea !important;
+  transform: rotate(-1.2deg);
+  border-radius: 30px 6px 30px 6px !important;
+}
