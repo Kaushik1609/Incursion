@@ -384,3 +384,157 @@ img {
   transform: rotate(-1.2deg);
   border-radius: 30px 6px 30px 6px !important;
 }
+
+
+/* =========================================================
+   DESTRUCTION & OVERLAPPING UI OVERRIDES
+   ========================================================= */
+
+/* Overlapping Header & Main Content */
+.cust-header {
+  z-index: 50;
+  transform: rotate(-0.8deg) translateY(6px);
+}
+
+.cust-main {
+  margin-top: -18px;
+  position: relative;
+  z-index: 60;
+}
+
+/* Glitch / Corrupted Headings */
+h1, h2 {
+  text-shadow: 3px 0 #ff0055, -3px 0 #00e5ff, 0 2px #fde047 !important;
+  transform: skewX(-6deg) rotate(-1.5deg);
+  display: inline-block;
+}
+
+/* Overlapping & Shattered Cards */
+.restaurant-grid,
+.dishes-grid,
+.menu-list-grid,
+.promo-grid,
+.admin-kpi-grid,
+.admin-orders-grid,
+.admin-staff-grid,
+.orders-history-grid {
+  gap: 0 !important;
+  row-gap: 0 !important;
+}
+
+.rest-card,
+.dish-card,
+.menu-item-card,
+.promo-card,
+.order-track-card,
+.order-history-card,
+.admin-kpi-card,
+.admin-order-card,
+.admin-staff-card {
+  position: relative;
+  margin: -14px -10px !important;
+  border-width: 4px !important;
+  border-style: dashed double solid dotted !important;
+  clip-path: polygon(1% 0%, 99% 2%, 97% 99%, 0% 96%);
+}
+
+.rest-card:nth-child(odd),
+.dish-card:nth-child(odd),
+.admin-kpi-card:nth-child(odd) {
+  z-index: 5;
+  transform: rotate(-4.5deg) translate(-12px, 10px) !important;
+}
+
+.rest-card:nth-child(even),
+.dish-card:nth-child(even),
+.admin-kpi-card:nth-child(even) {
+  z-index: 12;
+  transform: rotate(4.2deg) translate(14px, -16px) !important;
+}
+
+.rest-card:nth-child(3n),
+.dish-card:nth-child(3n) {
+  z-index: 18;
+  transform: rotate(-2.8deg) scale(1.03) translateY(-22px) !important;
+}
+
+/* Overlapping Sections */
+.section-block,
+.promo-section {
+  margin-top: -24px !important;
+  position: relative;
+}
+
+.hero-section {
+  margin-top: -32px !important;
+  clip-path: polygon(0 4%, 100% 0, 98% 95%, 2% 100%);
+  transform: rotate(1.6deg) !important;
+}
+
+/* Crooked / Falling Buttons & Badges */
+.btn,
+.btn-admin-primary,
+.btn-admin-outline,
+.cart-trigger-btn {
+  position: relative;
+  z-index: 30;
+  transform: rotate(3.5deg) translateY(3px) !important;
+  box-shadow: 4px 4px 0 #000 !important;
+}
+
+.btn:hover,
+.cart-trigger-btn:hover {
+  transform: rotate(-5deg) scale(1.06) !important;
+}
+
+.cust-nav a {
+  margin-left: -8px;
+  position: relative;
+  z-index: 20;
+}
+
+/* Overlapping Admin Panels */
+.admin-dash-grid {
+  gap: 0 !important;
+}
+
+.admin-card {
+  margin: -12px -8px !important;
+  position: relative;
+  z-index: 10;
+  clip-path: polygon(0 1%, 99% 0%, 100% 98%, 1% 100%);
+  transform: rotate(-1.4deg);
+}
+
+.admin-sidebar {
+  margin-left: -14px;
+  z-index: 250;
+  transform: rotate(0.9deg);
+}
+
+.admin-topbar {
+  margin-bottom: -16px;
+  z-index: 220;
+  transform: rotate(-0.8deg);
+}
+
+/* Overlapping Order Stepper Steps */
+.order-stepper {
+  margin-top: -12px;
+  margin-bottom: -8px !important;
+  position: relative;
+  z-index: 15;
+}
+
+.order-step {
+  margin: 0 -10px;
+}
+
+/* Mobile safety so nothing becomes completely unclickable */
+@media (max-width: 768px) {
+  .rest-card,
+  .dish-card,
+  .admin-kpi-card {
+    margin: -8px 0 !important;
+  }
+}
